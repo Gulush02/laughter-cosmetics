@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Your Shopping Cart</h2>
+
+{% if items %}
+<form method="post" action="{{ url_for('update_cart') }}">
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Discount</th>
+                <th>Quantity</th>
+                <th>Line Total</th>
+                <th>Remove</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.product['name'] }}</td>
+                <td>{{ "%.2f"|format(item.product['price']) }} AZN</td>
+                <td>
+                    {% if item.product['discount_percent'] %}
+                        {{ item.product['discount_percent'] }}%
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+                <td>
+                    <input type="number" name="qty_{{ item.product['id'] }}" value="{{ item.qty }}" min="0" style="width:60px;">
+                </td>
+                <td>{{ "%.2f"|format(discounted_price(item.product['price'], item.product['discount_percent']) * item.qty) }} AZN</td>
+                <td>
+                    <button type="submit" name="remove_{{ item.product['id'] }}">Remove</button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <<p><strong>Total: 
+    {{ "%.2f"|format(
+        items | sum(attribute='line_total') 
+    ) }} AZN</strong></p>
+
+    <button type="submit">Update Cart</button>
+</form>
+
+<a href="{{ url_for('checkout') }}">Proceed to Checkout</a>
+
+{% else %}
+<p>Your cart is empty.</p>
+<a href="{{ url_for('index') }}">Go Shopping</a>
+{% endif %}
+
+<style>
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+th {
+    background-color: #f2f2f2;
+}
+button {
+    background-color: #ee9ca7;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+button:hover {
+    background-color: #ff6f91;
+}
+input[type=number] {
+    text-align: center;
+}
+</style>
+
+{% endblock %}

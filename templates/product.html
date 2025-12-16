@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Üst banner (product səhifəsinə daxil olarkən kampaniya) -->
+<div class="product-top-banner">
+  <div class="banner-inner">
+    <h1>🎄 Möhtəşəm YENİ İL KAMPANİYASI</h1>
+    <p>30% – 40%-ə qədər endirim — seçilmiş məhsullarda</p>
+  </div>
+</div>
+
+<style>
+/* Top banner for product page */
+.product-top-banner {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    background: linear-gradient(135deg,#ffdde1,#ee9ca7);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    padding: 18px 0;
+    text-align: center;
+}
+
+.product-top-banner .banner-inner h1 {
+    margin: 0;
+    font-size: 28px;
+    color: #7a0b3a;
+}
+
+.product-top-banner .banner-inner p {
+    margin: 6px 0 0;
+    color: #5b2a2a;
+}
+
+/* Product layout and image frame */
+.product-single {
+    display: flex;
+    gap: 28px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.product-single .left {
+    width: 420px;
+    height: 420px;
+    border-radius: 18px;
+    padding: 18px;
+    background: linear-gradient(145deg, #fff7f9, #fff1f4);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.product-single .left img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+/* Discount badge on product frame */
+.image-discount-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: linear-gradient(135deg,#ff0844,#ffb199);
+    color: #fff;
+    padding: 8px 14px;
+    font-weight: 700;
+    border-radius: 22px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Right side */
+.product-single .right {
+    flex: 1;
+    min-width: 260px;
+}
+
+.product-single .right h2 {
+    margin-top: 0;
+    font-size: 26px;
+}
+
+.product-single .right p.price {
+    font-weight: 800;
+    color: #d6336c;
+    font-size: 22px;
+    margin: 6px 0;
+}
+
+.product-single .right .old-price {
+    text-decoration: line-through;
+    color: #9b9b9b;
+    margin-bottom: 8px;
+}
+
+.product-single .right form input[type="number"] {
+    width: 70px;
+    margin-right: 10px;
+}
+
+.product-single .right form button {
+    background: linear-gradient(90deg,#ff6f91,#ffb199);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+</style>
+
+<div class="product-single">
+  <div class="left">
+    {% if p['discount_percent'] and p['discount_percent'] > 0 %}
+      <div class="image-discount-badge">-{{ p['discount_percent'] }}%</div>
+    {% endif %}
+    <img src="{{ p['image'] }}" alt="{{ p['name'] }}">
+  </div>
+
+  <div class="right">
+    <h2>{{ p['name'] }}</h2>
+
+    {% if p['discount_percent'] and p['discount_percent'] > 0 %}
+      <div class="old-price">{{ "%.2f"|format(p['price']) }} AZN</div>
+      <div class="price">{{ "%.2f"|format(discounted_price(p['price'], p['discount_percent'])) }} AZN</div>
+    {% else %}
+      <div class="price">{{ "%.2f"|format(p['price']) }} AZN</div>
+    {% endif %}
+
+    <p>{{ p['description'] }}</p>
+
+    <form method="post" action="{{ url_for('add_to_cart') }}">
+      <input type="hidden" name="product_id" value="{{ p['id'] }}">
+      <input type="number" name="quantity" value="1" min="1">
+      <button type="submit">Add to Cart</button>
+    </form>
+  </div>
+</div>
+
+{% endblock %}
+
+
+

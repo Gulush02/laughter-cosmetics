@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <title>Laughter Cosmetics</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    header {
+      background: linear-gradient(135deg, #f8cdda, #fbc2eb);
+      padding: 12px 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* LOGO */
+    .logo img {
+      height: 58px;
+      width: auto;
+      transition: transform 0.3s ease;
+    }
+
+    .logo img:hover {
+      transform: scale(1.05);
+    }
+
+    .actions a {
+      margin-left: 14px;
+      text-decoration: none;
+      color: #4a0033;
+      font-weight: 500;
+    }
+
+    .actions a:hover {
+      text-decoration: underline;
+    }
+
+    .subtitle {
+      text-align: center;
+      margin-top: 6px;
+      font-size: 14px;
+      color: #5a003a;
+      letter-spacing: 1px;
+    }
+
+    main {
+      padding: 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 13px;
+      color: #666;
+    }
+  </style>
+</head>
+
+<body>
+<header style="
+  background:#fff6fa;
+  border-bottom:1px solid #fff6fa;
+  padding:10px 0;  /* daha az hündürlük */
+">
+
+
+<div class="top" style="
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 25px;   /* kiçik boşluq */
+  background:#fff6fa;
+">
+
+
+
+    <!-- LOGO -->
+  <a href="{{ url_for('index') }}">
+<img 
+  src="{{ url_for('static', filename='image/Laugther.png') }}"
+  alt="Laughter Logo"
+  style="
+    height:90px;    /* logo hündürlüyü */
+    width:auto;
+    display:block;
+  "
+>
+
+</a>
+
+
+    <!-- ACTIONS -->
+   <div class="actions" style="font-weight:600;">
+  <a style="color:#333;" href="{{ url_for('view_cart') }}">
+    Cart ({{ session.get('cart')|length if session.get('cart') else 0 }})
+  </a>
+
+  {% if session.get('admin') %}
+    | <a style="color:#333;" href="{{ url_for('admin_products') }}">Admin</a>
+    | <a style="color:#333;" href="{{ url_for('logout') }}">Logout</a>
+  {% else %}
+    | <a style="color:#333;" href="{{ url_for('admin') }}">Admin</a>
+  {% endif %}
+</div>
+
+  </div>
+</header>
+<main>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="flash">
+        {% for m in messages %}
+          <div class="msg">{{ m }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<footer>
+  <p>© Laughter Cosmetics</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
+
+

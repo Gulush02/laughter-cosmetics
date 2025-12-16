@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Checkout</h2>
+<form method="post" action="{{ url_for('checkout') }}">
+  <label>Name</label><br>
+  <input type="text" name="name" required><br>
+  <label>Email</label><br>
+  <input type="email" name="email" required><br>
+  <h3>Order Summary</h3>
+  <ul>
+    {% for it in items %}
+      <li>{{ it.qty }} × {{ it.product['name'] }} — {{ "%.2f"|format(it.line_total) }} AZN</li>
+    {% endfor %}
+  </ul>
+  <p>Total: {{ "%.2f"|format(total) }} AZN</p>
+  <button type="submit">Place Order (Fake Payment)</button>
+</form>
+{% endblock %}
